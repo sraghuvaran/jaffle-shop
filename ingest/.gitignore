@@ -1,0 +1,2 @@
+# local dlt secrets: in DataKiln, use the environment's variables instead
+.dlt/secrets.toml
