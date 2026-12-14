@@ -1,0 +1,29 @@
+version: 2
+sources:
+- name: pokeapi
+  description: REST API.
+  schema: raw_pokeapi
+  loader: dlt
+  meta:
+    dlt_pipeline: ingest/pokeapi.py
+  tables:
+  - name: pokemon
+    columns:
+    - name: name
+      data_type: text
+    - name: url
+      data_type: text
+    - name: _dlt_load_id
+      data_type: text
+    - name: _dlt_id
+      data_type: text
+  - name: berry
+    columns:
+    - name: name
+      data_type: text
+    - name: url
+      data_type: text
+    - name: _dlt_load_id
+      data_type: text
+    - name: _dlt_id
+      data_type: text
