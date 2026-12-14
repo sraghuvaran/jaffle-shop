@@ -7,3 +7,8 @@ models:
         data_tests:
           - not_null
           - unique
+    data_tests:
+      - elementary.volume_anomalies:
+          arguments:
+            anomaly_sensitivity: 3
+      - elementary.schema_changes
