@@ -2,7 +2,7 @@ with
 
 source as (
 
-    select * from {{ source('ecom', 'raw_customers') }}
+    select * from {{ source('test', 'customers') }}
 
 ),
 
@@ -11,10 +11,10 @@ renamed as (
     select
 
         ----------  ids
-        id as customer_id,
+        customer_id as customer_id,
 
         ---------- text
-        name as customer_name
+        customer_name as customer_name
 
     from source
 
