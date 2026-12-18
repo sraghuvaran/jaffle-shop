@@ -1,0 +1,11 @@
+kind: DataProduct
+name: Customer
+title: Customer
+domain: Sales
+owner: developer@test.com
+team: Sales
+status: active
+models:
+- customers
+- orders
+contract: customers
