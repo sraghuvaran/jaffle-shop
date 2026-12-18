@@ -4,6 +4,10 @@ models:
     data_tests:
       - dbt_utils.expression_is_true:
           expression: "lifetime_spend_pretax + lifetime_tax_paid = lifetime_spend"
+      - elementary.volume_anomalies:
+          arguments:
+            anomaly_sensitivity: 3
+            timestamp_column: first_ordered_at
     columns:
       - name: customer_id
         description: The unique key of the orders mart.
@@ -12,6 +16,8 @@ models:
           - unique
       - name: customer_name
         description: Customers' full name.
+        meta:
+          sensitivity: pii
       - name: count_lifetime_orders
         description: Total number of orders a customer has ever placed.
       - name: first_ordered_at

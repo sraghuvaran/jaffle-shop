@@ -4,6 +4,19 @@ models:
     data_tests:
       - dbt_utils.expression_is_true:
           expression: "order_total - tax_paid = subtotal"
+      - elementary.volume_anomalies:
+          arguments:
+            anomaly_sensitivity: 3
+      - elementary.schema_changes
+      - elementary.freshness_anomalies:
+          arguments:
+            anomaly_sensitivity: 3
+            timestamp_column: ordered_at
+      - elementary.dimension_anomalies:
+          arguments:
+            anomaly_sensitivity: 3
+            dimensions:
+              - location_id
     columns:
       - name: order_id
         description: The unique key for each order.

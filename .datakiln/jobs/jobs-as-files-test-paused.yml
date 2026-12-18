@@ -1,0 +1,5 @@
+name: Jobs-as-files test (paused)
+description: 'Harmless test job: proves jobs travel to Staging as a file. Safe to delete.'
+enabled: false
+steps:
+- command: parse
