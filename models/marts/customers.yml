@@ -36,6 +36,9 @@ models:
           - accepted_values:
               values: ["new", "returning"]
 
+    meta:
+      owner: admin@dataklin.com
+      certification: certified
 semantic_models:
   - name: customers
     defaults:

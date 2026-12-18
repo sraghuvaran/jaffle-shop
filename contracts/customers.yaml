@@ -1,0 +1,86 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: urn:datakiln:jaffle_shop:customers
+name: customers
+version: 1.0.0
+status: draft
+description:
+  purpose: Customer overview data mart, offering key details for each unique customer. One row per customer.
+schema:
+- name: customers
+  physicalName: customers
+  physicalType: table
+  properties:
+  - name: customer_id
+    logicalType: string
+    physicalType: text
+    description: The unique key of the orders mart.
+    required: true
+    unique: true
+  - name: customer_name
+    logicalType: string
+    physicalType: text
+    description: Customers' full name.
+    required: true
+    classification: pii
+  - name: count_lifetime_orders
+    logicalType: integer
+    physicalType: bigint
+    description: Total number of orders a customer has ever placed.
+    required: true
+  - name: first_ordered_at
+    logicalType: date
+    physicalType: timestamp without time zone
+    description: The timestamp when a customer placed their first order.
+    required: true
+  - name: last_ordered_at
+    logicalType: date
+    physicalType: timestamp without time zone
+    description: The timestamp of a customer's most recent order.
+    required: true
+  - name: lifetime_spend_pretax
+    logicalType: number
+    physicalType: numeric
+    description: The sum of all the pre-tax subtotals of every order a customer has placed.
+    required: true
+  - name: lifetime_tax_paid
+    logicalType: number
+    physicalType: numeric
+    description: The sum of all the tax portion of every order a customer has placed.
+    required: true
+  - name: lifetime_spend
+    logicalType: number
+    physicalType: numeric
+    description: The sum of all the order totals (including tax) that a customer has ever placed.
+    required: true
+  - name: customer_type
+    logicalType: string
+    physicalType: text
+    description: Options are 'new' or 'returning', indicating if a customer has ordered more than once
+      or has only placed their first order to date.
+    required: true
+    quality:
+    - type: library
+      metric: invalidValues
+      mustBe: 0
+      unit: rows
+      arguments:
+        validValues:
+        - new
+        - returning
+  description: Customer overview data mart, offering key details for each unique customer. One row per
+    customer.
+  quality:
+  - type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+servers:
+- server: Development
+  type: postgres
+  database: defaultdb
+  schema: public
+customProperties:
+- property: datakiln.direction
+  value: outbound
+- property: datakiln.target
+  value: model.jaffle_shop.customers
